@@ -1,0 +1,367 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Jace Weaver Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky nav, split hero, link-out hub cards, skills grid, prep list, contact band. Maroon and gold, broadcast-desk feel. */
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --fg: #1d1417;
+  --muted: #6a5c60;
+  --line: #e6dfd9;
+  --maroon: #7a1230;
+  --maroon-deep: #5a0c22;
+  --gold: #e8b923;
+  --on-maroon: #fff7ec;
+  --link: #7a1230;
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #150d10; --surface: #211519; --fg: #f4ece8; --muted: #b3a2a6; --line: #3a272d;
+    --maroon: #a5203f; --maroon-deep: #3d0a19; --gold: #f0c53a; --on-maroon: #fff7ec; --link: #f0c53a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #150d10; --surface: #211519; --fg: #f4ece8; --muted: #b3a2a6; --line: #3a272d;
+  --maroon: #a5203f; --maroon-deep: #3d0a19; --gold: #f0c53a; --on-maroon: #fff7ec; --link: #f0c53a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); text-transform: uppercase; line-height: 1; margin: 0; text-wrap: balance; letter-spacing: .01em; }
+.eyebrow { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: .95rem; color: var(--maroon); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eyebrow { color: var(--gold); } }
+:root[data-theme="dark"] .eyebrow { color: var(--gold); }
+
+/* nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--maroon-deep); }
+header.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--maroon-deep); margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-bottom: 3px solid var(--gold); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--on-maroon); text-decoration: none; text-transform: uppercase; letter-spacing: .04em; }
+.brand span { color: var(--gold); }
+.nav ul { list-style: none; display: flex; gap: .25rem 1.1rem; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav a.l { color: var(--on-maroon); text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .08em; padding: .2rem 0; border-bottom: 2px solid transparent; }
+.nav a.l:hover { border-bottom-color: var(--gold); }
+
+/* hero */
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem); display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; }
+.hero > * { min-width: 0; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 800; margin: .6rem 0 1.1rem; }
+.hero h1 em { font-style: normal; color: var(--maroon); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero h1 em { color: var(--gold); } }
+:root[data-theme="dark"] .hero h1 em { color: var(--gold); }
+.hero p.lead { font-size: 1.15rem; max-width: 36rem; color: var(--muted); margin: 0 0 1.6rem; }
+.btns { display: flex; gap: .75rem; flex-wrap: wrap; }
+.btn { display: inline-block; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 1.05rem; padding: .7rem 1.3rem; text-decoration: none; border: 2px solid var(--maroon); background: var(--maroon); color: var(--on-maroon); }
+.btn:hover { background: var(--maroon-deep); border-color: var(--maroon-deep); }
+.btn.alt { background: transparent; color: var(--maroon); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.alt { color: var(--gold); border-color: var(--gold); } }
+:root[data-theme="dark"] .btn.alt { color: var(--gold); border-color: var(--gold); }
+.btn.alt:hover { background: var(--maroon); color: var(--on-maroon); border-color: var(--maroon); }
+.side { display: grid; gap: 1rem; }
+.headshot { display: block; width: 100%; height: auto; border-bottom: 6px solid var(--gold); }
+.onair { background: var(--maroon-deep); color: var(--on-maroon); padding: 1.6rem; border-top: 6px solid var(--gold); display: grid; gap: .9rem; }
+.onair .tag { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.dot { width: .7rem; height: .7rem; border-radius: 50%; background: #ff4a4a; animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.onair h2 { font-size: 2.3rem; }
+.onair p { margin: 0; opacity: .88; }
+.onair .btn { background: var(--gold); border-color: var(--gold); color: #2a0a14; justify-self: start; }
+.onair .btn:hover { background: #fff7ec; border-color: #fff7ec; }
+
+/* adjectives strip */
+.strip { background: var(--maroon); color: var(--on-maroon); margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding: 1.6rem max(16px, env(safe-area-inset-right, 0px)) 1.6rem max(16px, env(safe-area-inset-left, 0px)); }
+.strip .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.strip h3 { font-size: 1.9rem; color: var(--gold); margin-bottom: .3rem; }
+.strip p { margin: 0; font-size: .97rem; opacity: .92; }
+
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+section + section { border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: .5rem; margin-bottom: 2rem; max-width: 44rem; }
+.sec-head h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.sec-head p { margin: 0; color: var(--muted); }
+
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.grid > * { min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 1.4rem; display: flex; flex-direction: column; gap: .7rem; }
+.card h3 { font-size: 1.65rem; }
+.card p { margin: 0; color: var(--muted); font-size: .98rem; }
+.card .meta { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; color: var(--maroon); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card .meta { color: var(--gold); } }
+:root[data-theme="dark"] .card .meta { color: var(--gold); }
+.card .go { margin-top: auto; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; text-decoration: none; font-size: 1.05rem; }
+.card .go:hover { text-decoration: underline; }
+.card.hub { border-top: 5px solid var(--gold); }
+.soon { display: inline-block; align-self: flex-start; font-size: .78rem; font-family: var(--display); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: .15rem .55rem; border: 1px dashed var(--muted); color: var(--muted); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.two > * { min-width: 0; }
+.two h3 { font-size: 1.7rem; margin-bottom: .6rem; }
+.two p { margin: 0 0 1rem; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.checks li { padding-left: 1.5rem; position: relative; }
+.checks li::before { content: ""; position: absolute; left: 0; top: .6em; width: .7rem; height: .25rem; background: var(--gold); }
+.sub { margin-top: 2.5rem; }
+.article { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--gold); padding: clamp(1.2rem, 4vw, 2.2rem); max-width: 46rem; }
+.article .meta { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; color: var(--muted); }
+.article h4 { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.05; margin: .5rem 0 1.2rem; text-wrap: balance; }
+.article p { margin: 0 0 1rem; }
+.article p:last-child { margin-bottom: 0; }
+.sub h3 { font-size: 1.7rem; margin-bottom: 1rem; }
+
+.contact { background: var(--maroon-deep); color: var(--on-maroon); margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-top: 6px solid var(--gold); }
+.contact h2 { font-size: clamp(2.4rem, 6vw, 4rem); margin: .4rem 0 1rem; }
+.contact .eyebrow { color: var(--gold); }
+.contact p { max-width: 38rem; opacity: .92; }
+.mail { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.2rem 0 1.8rem; }
+.mail code { font-family: var(--body); font-weight: 600; font-size: 1.15rem; background: rgba(255,255,255,.1); padding: .5rem .8rem; overflow-wrap: anywhere; user-select: all; }
+.mail button { font: inherit; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: var(--gold); color: #2a0a14; border: 0; padding: .6rem 1rem; cursor: pointer; }
+.links { display: flex; gap: .75rem; flex-wrap: wrap; }
+.links a { color: var(--on-maroon); border: 2px solid var(--gold); padding: .6rem 1.1rem; text-decoration: none; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.links a:hover { background: var(--gold); color: #2a0a14; }
+footer { color: var(--muted); font-size: .9rem; padding-block: 1.5rem max(1.5rem, env(safe-area-inset-bottom, 0px)); }
+
+@media (max-width: 760px) {
+  .hero, .two { grid-template-columns: 1fr; }
+  .strip .wrap { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } html { scroll-behavior: auto; } }
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">Jace Weaver <span>/ Broadcaster</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="l" href="#home">Home / Reel</a></li>
+        <li><a class="l" href="#pbp">Play-by-Play &amp; Color</a></li>
+        <li><a class="l" href="#radio">Radio &amp; Content</a></li>
+        <li><a class="l" href="#about">About &amp; Prep</a></li>
+        <li><a class="l" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap" id="home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Sports Broadcasting · Bloomsburg University</div>
+      <h1>Ready for the booth on <em>day one.</em></h1>
+      <p class="lead">I'm the main play-by-play voice for Bloomsburg soccer, a color commentator for basketball, and a member of the live talk show on 91.1 WHSK. I prepare like a producer and sound like a fan who knows the roster cold.</p>
+      <div class="btns">
+        <a class="btn" href="#contact">Request Reel / Contact</a>
+        <a class="btn alt" href="https://www.youtube.com/@weavonthewire" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+      </div>
+    </div>
+    <div class="side">
+      <img class="headshot" src="jace.png" alt="Jace Weaver with the PSAC and BUSN logos" width="506" height="500">
+    <aside class="onair" aria-label="Weekly radio show">
+      <span class="tag"><span class="dot"></span> Live every Tuesday</span>
+      <h2>Talkin' Bout Balls</h2>
+      <p>Weekly sports talk with debate, hot takes and a lot of chemistry. Tuesdays at 5:00 PM on 91.1 WHSK.</p>
+      <a class="btn" href="https://streamdb9web.securenetsystems.net/cirruscontent/WHSK?CFID=7f1da1fb-eff3-4e66-9f56-5b0f60a5f4db&amp;CFTOKEN=0" target="_blank" rel="noopener">Listen to 91.1 WHSK</a>
+    </aside>
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <div><h3>Versatile</h3><p>Fast-paced play-by-play, strategy on color, live audio production or unscripted talk radio.</p></div>
+    <div><h3>Prepared</h3><p>Roster research, storyline depth and technical readiness for every broadcast and show.</p></div>
+    <div><h3>Authentic</h3><p>Real passion for sports, sharp humor and a conversational energy listeners can hear.</p></div>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="reel">
+  <div class="sec-head">
+    <div class="eyebrow">Follow &amp; Watch</div>
+    <h2>Find my work online</h2>
+    <p>Calls, clips and takes live on these channels. Start with the YouTube reels.</p>
+  </div>
+  <div class="grid">
+    <div class="card hub">
+      <span class="meta">Broadcast video</span>
+      <h3>YouTube</h3>
+      <p>Play-by-play and color commentary reels from Bloomsburg University broadcasts.</p>
+      <a class="go" href="https://www.youtube.com/@weavonthewire" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+    </div>
+    <div class="card hub">
+      <span class="meta">Social</span>
+      <h3>X</h3>
+      <p>Hot takes, game-week updates and clip cutdowns from my professional account.</p>
+      <a class="go" href="https://x.com/weavonthewire" target="_blank" rel="noopener">Follow on X ↗</a>
+    </div>
+    <div class="card hub">
+      <span class="meta">Short-form video</span>
+      <h3>TikTok</h3>
+      <p>Vertical cutdowns and highlight reels from WHSK shows and university game coverage.</p>
+      <a class="go" href="https://www.tiktok.com/@weavonthewire" target="_blank" rel="noopener">Watch on TikTok ↗</a>
+    </div>
+    <div class="card hub">
+      <span class="meta">Network</span>
+      <h3>PSAC Digital Sports Network</h3>
+      <p>Conference coverage and broadcasts on the PSAC's digital network.</p>
+      <a class="go" href="https://psacdigitalsportsnetwork.com" target="_blank" rel="noopener">Visit the network ↗</a>
+    </div>
+    <div class="card hub">
+      <span class="meta">Radio</span>
+      <h3>91.1 WHSK</h3>
+      <p>Tune in live for Talkin' Bout Balls every Tuesday at 5:00 PM.</p>
+      <a class="go" href="https://streamdb9web.securenetsystems.net/cirruscontent/WHSK?CFID=7f1da1fb-eff3-4e66-9f56-5b0f60a5f4db&amp;CFTOKEN=0" target="_blank" rel="noopener">Listen live ↗</a>
+    </div>
+    <div class="card hub">
+      <span class="meta">Resume</span>
+      <h3>Jace Weaver</h3>
+      <p>Broadcast experience, writing credits and skills in one page.</p>
+      <a class="go" href="Jace_Weaver_Resume.pdf" target="_blank" rel="noopener">Open resume (PDF) ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="pbp">
+  <div class="sec-head">
+    <div class="eyebrow">Skill One</div>
+    <h2>Play-by-Play &amp; Color</h2>
+    <p>Clear, energetic, well-researched live calls across multiple collegiate sports, switching between lead play-by-play and analytical color without missing a beat.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <span class="meta">Lead play-by-play · Soccer</span>
+      <h3>Main Reel: Men's &amp; Women's Soccer</h3>
+      <p>Big-moment calls, game tempo and tactical awareness from Bloomsburg University soccer broadcasts. I'm the main play-by-play voice and step in on color when needed.</p>
+      <a class="go" href="https://psacdigitalsportsnetwork.com" target="_blank" rel="noopener">Watch on PSAC Digital Sports Network ↗</a>
+    </div>
+    <div class="card">
+      <span class="meta">Color commentary · Basketball</span>
+      <h3>Color Reel: Men's &amp; Women's Basketball</h3>
+      <p>Real-time analysis, quick breakdowns of momentum shifts and chemistry with play-by-play partners. I also run halftime and postgame sideline interviews with coaches and players.</p>
+      <a class="go" href="https://psacdigitalsportsnetwork.com" target="_blank" rel="noopener">Watch on PSAC Digital Sports Network ↗</a>
+    </div>
+    <div class="card">
+      <span class="meta">Preparation</span>
+      <h3>Pre-Game Prep &amp; Spotter Boards</h3>
+      <p>Game notes, roster charts and storyline packets built for live Bloomsburg broadcasts. See the prep approach below.</p>
+      <a class="go" href="#about">See how I prepare →</a>
+    </div>
+  </div>
+</section>
+
+<section id="radio">
+  <div class="sec-head">
+    <div class="eyebrow">Skill Two</div>
+    <h2>Radio &amp; Content</h2>
+    <p>Conversational on-air personality, live radio production and digital sports storytelling that carries from broadcast to social.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <span class="meta">91.1 WHSK · Tuesdays 5:00 PM</span>
+      <h3>Talkin' Bout Balls</h3>
+      <p>Weekly show with standout 2 to 3 minute debates that show timing, chemistry and live hosting. Catch it live or ask for airchecks.</p>
+      <a class="go" href="https://streamdb9web.securenetsystems.net/cirruscontent/WHSK?CFID=7f1da1fb-eff3-4e66-9f56-5b0f60a5f4db&amp;CFTOKEN=0" target="_blank" rel="noopener">Listen live ↗</a>
+    </div>
+    <div class="card">
+      <span class="meta">Short-form video</span>
+      <h3>Social Clips &amp; Hot-Take Reels</h3>
+      <p>Vertical cutdowns and promo graphics repurposed from WHSK broadcasts and university game coverage.</p>
+      <a class="go" href="https://www.tiktok.com/@weavonthewire" target="_blank" rel="noopener">See them on TikTok ↗</a>
+    </div>
+    <div class="card">
+      <span class="meta">Written</span>
+      <h3>Sports Writing &amp; Features</h3>
+      <p>Staff writer for Bloomsburg University's <i>The Voice</i>. Read a game recap below.</p>
+      <a class="go" href="#writing">Read the recap ↓</a>
+    </div>
+  </div>
+
+  <div class="sub" id="writing">
+    <h3>Writing sample</h3>
+    <article class="article">
+      <div class="meta">Game recap · September 5, 2026 · By Jace Weaver</div>
+      <h4>Perfect Start at Home: Huskies Men’s Soccer Dominate Goldey-Beacom 3-0 on Senior Night</h4>
+      <p>On Senior Night at Steph Pettit Stadium, the Huskies Men’s Soccer team delivered a statement performance in front of an electric home crowd, storming past Goldey-Beacom 3-0 in their 2026 home opener.</p><p>The Huskies wasted no time taking control. In just the second minute, junior Zayd DeVeaux whipped a curling free kick into the box from the right flank, and senior Owen Hollobaugh met it at the near post, volleying the ball past the keeper to ignite the fans and grab a quick 1-0 lead.</p><p>Bloomsburg dominated the pace, pressing high and forcing Goldey-Beacom into defensive scrambling. Tensions boiled over in the 26th minute when Bolts midfielder Alex Sonne picked up a straight red card for dissent following a foul call, reducing the visiting squad to 10 men for the remainder of the evening.</p><p>Despite holding the upper hand, the Huskies faced two frustrating moments from the penalty spot. Goldey-Beacom keeper Adham Mohamed turned away a pair of Bloomsburg spot kicks—denying Dylan Kopenits in the first half and stopping Hollobaugh’s bid for a brace in the second—single-handedly keeping the Bolts within striking distance.</p><p>“I think we did drop in confidence after missing both penalties,” Head Coach Mark Bassett said. “We have to be better in those situations.”</p><p>Rather than letting those missed chances derail their momentum, Bloomsburg’s relentless attack broke the match wide open midway through the second half. Freshman Shawn Estelle, bringing immediate energy off the bench in his collegiate debut, chased down a deep ball from Drew Hollida and buried a clean finish in the 65th minute to double the lead.</p><p>“It was a big moment for me,” Estelle said after the win. “It was my debut, and I came in with a lot of energy. I just wanted to make an impact; I feel like we were trying to figure things out, and my coaches told me when I got into the game that my goal was to make an impact.”</p><p>Ten minutes later, sophomore Nick Guzak put the final exclamation point on the night. After orchestrating a build-up sequence inside the 18-yard box, Guzak latched onto a slick flicked pass from freshman Jace Black and slotted home the team&#x27;s third and final goal in the 75th minute.</p><p>From early physical duels to decisive goals by dynamic underclassmen, the Huskies controlled every phase of the match to secure the shutout victory in their home opener.</p><p>The Huskies quickly turn their focus to road action as they travel to face conference opponent Shippensburg on Wednesday, with kickoff scheduled for 7PM. They remain on the road to battle Lock Haven on Saturday, September 12, at 3PM, before returning home to Steph Pettit Stadium on Wednesday, September 16, when they host Lackawanna at 7PM.</p>
+    </article>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-head">
+    <div class="eyebrow">Background</div>
+    <h2>About &amp; Prep</h2>
+  </div>
+  <div class="two">
+    <div>
+      <h3>The short version</h3>
+      <p>I'm studying Media &amp; Journalism with a minor in Business Management at Bloomsburg University, with graduation expected in 2027. I'm the main play-by-play voice for men's and women's soccer, a color commentator for men's and women's basketball, a staff writer for <i>The Voice</i> and a member of Talkin' Bout Balls on 91.1 WHSK. I played varsity soccer in high school as a captain and now play club soccer, so the game is familiar from both sides of the mic.</p>
+      <p>My goal is a live booth, studio or content role where I can bring both on-air personality and organized, professional preparation.</p>
+      <div class="btns"><a class="btn" href="Jace_Weaver_Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a></div>
+    </div>
+    <div>
+      <h3>How I prepare</h3>
+      <ul class="checks">
+        <li>Spotter boards and roster charts built before every broadcast.</li>
+        <li>Matchup breakdowns and storyline research for each game.</li>
+        <li>Pre-game packets so the call stays accurate under pressure.</li>
+        <li>Technical checks so the show is ready when the red light turns on.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Next moves</h3>
+    <div class="grid">
+      <div class="card"><h3>Launch</h3><p>Centralized portfolio with an updated 2-minute demo reel, top WHSK clips and written work, ahead of Spring/Summer internship applications.</p></div>
+      <div class="card"><h3>Clip weekly</h3><p>Weekly highlights from Talkin' Bout Balls and live broadcasts for X, Instagram and LinkedIn.</p></div>
+      <div class="card"><h3>Network</h3><p>Reel critiques and informational interviews with regional sports producers, local TV stations, Minor League teams and collegiate athletic networks.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <section style="border-top:0">
+      <div class="eyebrow">Contact</div>
+      <h2>Request reel / let's talk</h2>
+      <p>Internships, broadcast roles, reel critiques and collaborations are all welcome. Send a note and I'll reply with the reel and anything else you need.</p>
+      <div class="mail">
+        <code id="email">jzweav0819@gmail.com</code>
+        <button type="button" id="copy">Copy email</button>
+      </div>
+      <div class="links">
+        <a href="https://www.youtube.com/@weavonthewire" target="_blank" rel="noopener">YouTube ↗</a>
+        <a href="https://x.com/weavonthewire" target="_blank" rel="noopener">X ↗</a>
+        <a href="https://www.tiktok.com/@weavonthewire" target="_blank" rel="noopener">TikTok ↗</a>
+        <a href="https://psacdigitalsportsnetwork.com" target="_blank" rel="noopener">PSAC Digital Sports Network ↗</a>
+        <a href="https://streamdb9web.securenetsystems.net/cirruscontent/WHSK?CFID=7f1da1fb-eff3-4e66-9f56-5b0f60a5f4db&amp;CFTOKEN=0" target="_blank" rel="noopener">Listen to 91.1 WHSK ↗</a>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+<div class="wrap"><footer>© 2026 Jace Weaver · Bloomsburg, PA · <a href="Jace_Weaver_Resume.pdf" target="_blank" rel="noopener">Resume</a></footer></div>
+
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var btn = this, el = document.getElementById('email');
+  function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); }
+  function fallback() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (e) { fallback(); }
+});
+</script>
+
+</body></html>
